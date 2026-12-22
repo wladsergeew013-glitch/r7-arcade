@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R7 Arcade</title>
+<link rel="stylesheet" href="style.css">
+<script>if (parent !== window && window.name !== 'r7-hub-tool') document.write('<script src="../v1/plugins.js"><\/script>')</script>
+</head>
+<body>
+<div id="layout" hidden role="group" aria-label="Расположение">
+  <button id="showOnSheet" data-layout-mode="sheet">На лист</button>
+  <button id="float" data-layout-mode="window">Окно</button>
+  <button id="panel" data-layout-mode="panel">Панель</button>
+  <button id="fold" hidden>Свернуть</button>
+</div>
+<header id="arcadeHeader">
+  <strong><img width="34" height="34" src="icon@2x.png" alt="">R7<span>ARCADE</span></strong>
+  <nav aria-label="Режим">
+    <button data-tab="dos">Doom / DOS</button><button data-tab="game">Сектор 7</button><button data-tab="nes">NES</button>
+  </nav>
+  <small id="status"></small>
+</header>
+<main>
+<section id="game" hidden>
+  <canvas id="scene" width="640" height="360" tabindex="0" aria-label="Игровая арена"></canvas>
+  <div id="hud" hidden>
+    <b>✚ <span id="health">100</span></b>
+    <b id="score"></b>
+    <button id="pause" aria-label="Пауза">Ⅱ</button>
+  </div>
+  <div class="cover" id="intro">
+    <div class="tag" id="tag">ШУТЕР ОТ ПЕРВОГО ЛИЦА</div>
+    <h1 id="title">СЕКТОР <em>7</em></h1>
+    <p id="mission">Уничтожьте 7 дронов на станции.</p>
+    <button class="primary" id="play">Начать игру</button>
+  </div>
+</section>
+<section id="loader" hidden>
+  <div id="picker">
+    <div class="tag" id="system"></div>
+    <h2 id="loadTitle"></h2>
+    <p id="hint"></p>
+    <input id="files" type="file" hidden>
+    <button class="primary" id="choose"></button>
+    <p class="muted">Файлы остаются на устройстве. Прогресс хранится до выхода из режима.</p>
+    <p id="error" role="alert"></p>
+  </div>
+  <div id="running" hidden>
+    <div id="screen"></div>
+    <button id="stop">■ Завершить</button>
+  </div>
+</section>
+<aside id="dock" hidden>
+  <div class="tag">ЭКРАН НА ЛИСТЕ</div>
+  <h2 id="dockTitle"></h2>
+  <div class="anchor">Верхний левый угол <b id="address"></b></div>
+  <div id="sizes" role="group" aria-label="Ширина экрана при масштабе 100%">
+    <button data-width="320" aria-pressed="false">320</button>
+    <button data-width="480" aria-pressed="false">480</button>
+    <button data-width="640" aria-pressed="true">640</button>
+  </div>
+  <p>Выделите ячейку и нажмите «Переместить». Щелчок по экрану возвращает управление игре.</p>
+  <button id="move" class="primary">Переместить</button>
+  <button id="end"></button>
+</aside>
+</main>
+<div id="sheetWarning" hidden>Экран листа недоступен. Игра остаётся в панели.</div>
+<footer id="tips"></footer>
+<script src="sector.js"></script>
+<script src="jsnes.js"></script>
+<script src="nes.js"></script>
+<script src="zip.js"></script>
+<script src="shareware.js"></script>
+<script src="sheet.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body></html>

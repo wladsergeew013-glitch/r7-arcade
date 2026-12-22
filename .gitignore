@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.wad
+*.WAD
+*.nes
+*.NES
+*.exe
+*.EXE
+games/
+*.plugin
+*.zip
+*.com
+*.COM
+.env
+.env.*
